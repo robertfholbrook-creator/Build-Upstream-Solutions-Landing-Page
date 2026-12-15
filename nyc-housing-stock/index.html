@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYC Housing Stock, 1991–2023 | Build Upstream Solutions</title>
+<meta name="description" content="How New York City's housing stock has changed in every Housing and Vacancy Survey from 1991 to 2023, by type of home, building size and year built, citywide and by borough.">
+<link rel="canonical" href="https://buildupstreamsolutions.com/nyc-housing-stock/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Build Upstream Solutions">
+<meta property="og:title" content="NYC's housing stock, 1991–2023">
+<meta property="og:description" content="How New York City's housing stock has changed in every Housing and Vacancy Survey from 1991 to 2023, by type of home, building size and year built, citywide and by borough.">
+<meta property="og:url" content="https://buildupstreamsolutions.com/nyc-housing-stock/">
+<meta property="og:image" content="https://buildupstreamsolutions.com/images/nyc-housing-stock-share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Stacked area chart of New York City's homes by type, 1991 to 2023">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+/* Build Upstream Solutions design system: Palladian ground, Abyssal ink, Blue Fantastic / Truffle Trouble / Burning Flame,
+   Instrument Sans, square corners, hairlines instead of shadows. Chart colours are the brand swatches plus tints of them. */
+:root{color-scheme:light dark;--bg:light-dark(#eee9df,#1b2632);--raised:light-dark(#f5f2eb,#2c3b4d);--plane:light-dark(#e3dccf,#151e28);--ink:light-dark(#1b2632,#eee9df);--ink2:light-dark(#4a5664,#c9c1b1);--rule:light-dark(#c9c1b1,#3a4a5d);--ctl:light-dark(#7d7466,#8a96a3);--grid:light-dark(#ddd5c6,#2a3644);--strip:light-dark(#1b2632,#2c3b4d);--gap:light-dark(#eee9df,#1b2632);--warn:light-dark(#a35139,#ffb162);--mark:light-dark(#a35139,#ffb162);--accent:light-dark(#a35139,#ffb162);--band:light-dark(#e3dccf,#253141);--primary:light-dark(#2c3b4d,#ffb162);--on-primary:light-dark(#eee9df,#1b2632)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2{font-weight:500;letter-spacing:-0.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.08}
+h2{font-size:24px;line-height:1.15;margin-bottom:8px}
+.strip{background:var(--strip);color:#eee9df;padding:10px max(5vw,16px);font-size:14px;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.strip a{color:#ffb162}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--ink2);max-width:70ch;margin:12px 0 0}
+.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin:18px 0 14px}
+.ctl label,.ctl .lbl{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--ctl);overflow:hidden}
+.seg button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:0;background:var(--raised);color:var(--ink);cursor:pointer;transition:background .15s,color .15s}
+.seg button+button{border-left:1px solid var(--ctl)}
+.seg button[aria-pressed=true]{background:var(--primary);color:var(--on-primary)}
+select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--ctl);border-radius:0;background:var(--raised);color:var(--ink);max-width:100%}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.strip a:focus-visible{outline-color:#ffb162}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);overflow:hidden;margin-bottom:18px}
+.tile{background:var(--raised);padding:10px 16px}
+.tile b{display:block;font-weight:400;letter-spacing:-0.02em;font-size:clamp(24px,3vw,34px);line-height:1.1;font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;color:var(--ink2)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);margin:0 0 10px}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.legend .lg{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;width:100%}
+.legend .lg b{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);min-width:13em;line-height:1.3}
+.legend .lg b small{display:block;font-size:12px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink2)}
+.legend .lg{padding:6px 0;border-top:1px solid var(--rule)}
+#tip tr.g td{font-weight:600;padding-top:5px;border-bottom:1px solid var(--rule)}
+.tbl tr.g td{font-weight:600;background:var(--plane)}
+.tbl td.in{padding-left:20px}
+.fig{position:relative;height:clamp(380px,52vw,560px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.fig text{font-family:"Instrument Sans","Helvetica Neue",Arial,sans-serif}
+.note{font-size:13px;color:var(--ink2);margin:8px 0 0;max-width:90ch}
+.note.warn{color:var(--warn)}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--raised);color:var(--ink);border:1px solid var(--ctl);padding:10px 12px;font-size:13px;line-height:1.35;min-width:220px;max-width:300px;display:none}
+#tip b.h{font-weight:600;font-size:15px;display:block;margin-bottom:4px}
+#tip table{border-collapse:collapse;width:100%}
+#tip td{padding:1px 0;font-variant-numeric:tabular-nums}
+#tip td.n{text-align:right;padding-left:10px}
+#tip td.p{text-align:right;padding-left:8px;color:var(--ink2)}
+#tip i{display:inline-block;width:10px;height:10px;margin-right:6px}
+#tip tr.t td{border-top:1px solid var(--rule);font-weight:600;padding-top:3px}
+.plane{background:var(--plane)}
+.cta{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.cta a.btn{display:inline-block;background:var(--primary);color:var(--on-primary);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:16px 22px;min-height:44px;transition:background .15s}
+.cta a.btn:hover{background:light-dark(#1b2632,#ffc285)}
+a{color:var(--accent)}
+details{border-top:1px solid var(--rule);padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;margin-top:10px}
+.tbl th,.tbl td{padding:4px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.method p,.method li{font-size:14px;max-width:90ch}
+.method h3{font-size:16px;margin:16px 0 4px}
+.method table{border-collapse:collapse;font-size:13px;margin:6px 0}
+.method td,.method th{border-bottom:1px solid var(--rule);padding:3px 8px;text-align:left;vertical-align:top}
+@media (max-width:720px){.cta{grid-template-columns:1fr}}
+@media (forced-colors:active){.fig path.area{stroke:CanvasText;stroke-width:1}}
+@media(max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}.legend .lg b{width:100%}}
+.suggest{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:24px;border:1px solid var(--rule);background:var(--raised)}.suggest h2{margin:0;font-size:20px;line-height:28px;font-weight:500}.suggest p{margin:8px 0 0;max-width:62ch;color:var(--ink2)}.suggest .link-btn{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);border:1px solid var(--ctl);padding:11px 18px;text-decoration:none;white-space:nowrap}.suggest .link-btn:hover{border-color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="strip"><span>NYC Housing and Vacancy Survey · 1991–2023</span><a href="https://nychvs.cityofnewyork.us/" target="_blank" rel="noopener">The 2026 survey is in the field now →</a></div>
+
+<section class="band">
+<div class="wrap">
+<h1 id="headline">New York has 725,000 more homes than in 1991, mostly in big buildings and market-rate rentals</h1>
+<p class="lede">Twelve rounds of the city's Housing and Vacancy Survey, stacked by who lives there and under what rules, by building size, or by the era a building went up.</p>
+
+<div class="controls" role="group" aria-label="Chart options">
+  <div class="ctl"><span class="lbl" id="l-dim">Stack homes by</span>
+    <div class="seg" id="dim" aria-labelledby="l-dim">
+      <button data-v="type" aria-pressed="true">Housing type</button><button data-v="size" aria-pressed="false">Building size</button><button data-v="era" aria-pressed="false">Year built</button>
+    </div></div>
+  <div class="ctl"><span class="lbl" id="l-mode">Show</span>
+    <div class="seg" id="mode" aria-labelledby="l-mode">
+      <button data-v="n" aria-pressed="true">Number of homes</button><button data-v="pct" aria-pressed="false">Share</button>
+    </div></div>
+  <div class="ctl"><label for="boro">Area</label>
+    <select id="boro"><option value="0">New York City</option><option value="1">Bronx</option><option value="2">Brooklyn</option><option value="3">Manhattan</option><option value="4">Queens</option><option value="5">Staten Island</option></select></div>
+</div>
+
+<div class="tiles" id="tiles"></div>
+<div class="legend" id="legend" aria-label="Legend, top of the stack first"></div>
+<div class="fig" id="fig"><svg id="svg" role="img" aria-labelledby="figdesc"><desc id="figdesc"></desc></svg></div>
+<p class="note" id="dimnote"></p>
+<p class="note">Survey years: 1991, 1993, 1996, 1999, 2002, 2005, 2008, 2011, 2014, 2017, 2021, 2023. Dots mark the survey years; lines between them are drawn straight and don't show what happened in between. Estimates come from a sample and carry error; small slices for a single borough are the least reliable.</p>
+
+<details class="tbl"><summary>Show the numbers as a table</summary><div id="table"></div></details>
+</div>
+</section>
+
+<section class="band plane">
+<div class="wrap cta">
+  <div>
+    <h2>The 2026 survey is happening now</h2>
+    <p>Each point on this chart rests on roughly 15,000 households who answered the survey. If an interviewer from the University of Michigan's Survey Research Center contacts you on behalf of the City, your answers become the next point on the right side of the chart, and they feed decisions on rent regulation and housing policy.</p>
+  </div>
+  <div><a class="btn" href="https://nychvs.cityofnewyork.us/" target="_blank" rel="noopener">Learn about the 2026 NYCHVS</a></div>
+</div>
+</section>
+
+<section class="band method">
+<div class="wrap">
+<h2>How the numbers were made</h2>
+<p>All figures are weighted counts of housing units from the NYCHVS public use files published by NYC HPD (<a href="https://www.nyc.gov/site/hpd/about/research.page" target="_blank" rel="noopener">research page</a>); the 1999 files, which are not on HPD's site, come from the <a href="https://www2.census.gov/programs-surveys/nychvs/datasets/1999/microdata/" target="_blank" rel="noopener">Census Bureau</a>, which ran the survey for the City until 2017. For 1991 to 2017 the housing stock is the occupied-unit file plus the vacant-unit file, weighted with the final household and housing-unit weights; for 2021 and 2023 it is the all-units file weighted with <code>FW</code>. Every year's total matches HPD's published count (for example 2,980,762 in 1991, 3,038,796 in 1999, 3,469,240 in 2017 and 3,705,251 in 2023).</p>
+<h3>Matching categories across years</h3>
+<table>
+<tr><th>Group</th><th>How it was matched</th></tr>
+<tr><td>Building size</td><td>Groups are 1, 2, 3–5, 6–12, 13–99 and 100+ units. Every break is a boundary the survey itself codes, so each answer falls in one group with no splitting or estimating; the survey's finer codes are combined. The survey codes: 1991–2002: 1, 2, 3, 4–5, 6–9, 10–12, 13–19, 20–49, 50–99, 100+ (1991 and 1993 split 100–199 and 200+); 2005–2017: the same but with 3, 4 and 5 units as separate codes; 2021–2023: 1, 2, 3, 4–5, 6–9, 10–12, 13–19, 20–49, 50–99, 100+. Familiar breaks such as 3–4 vs. 5+ or 5–10 vs. 11+ are not possible in every year (4 and 5 are combined before 2005, and 10–12 is always one code), so 3–5 and 6–12 are the closest groups all years support. Units "with business" are counted with their size.</td></tr>
+<tr><td>Year built</td><td>Cut points shared by all years are 1901, 1920, 1930, 1947, 1960 and 1980. The 1960s and 1970s are combined because 2011 and later split at 1974 while earlier years split at 1970. 1980 and later is split at 2000 from 2008 on. In 1999, 2002 and 2005 the newest code is "1990 or later", so homes built 2000–2005 fall in 1980–1999 for 2002 and 2005.</td></tr>
+<tr><td>Housing type</td><td>From the control status recode (CSR) and, for 2021 and 2023, the occupancy code <code>OCC</code>, grouped into four groups. <b>Ownership:</b> owner-occupied homes, split by the units-in-building item into single-family (one unit, including one-family houses with a business) and multifamily (two or more units: owner-occupied two-family houses, small buildings, co-ops and condos), and vacant homes for sale. The 2021 redesign counted more one-unit and fewer two-unit homes, which shows up as a jump in single-family owners. <b>Rental:</b> occupied market-rate, rent-stabilized, rent-controlled and other regulated (HUD, Mitchell-Lama rentals and co-ops, Article 4/5, Loft Board, Municipal Loan, city-owned In Rem) units, plus vacant units for rent outside public housing. <b>Public housing:</b> NYCHA units, occupied and vacant for rent. <b>Off the market:</b> vacant units not available for rent or sale. For 1991–2017, vacant-file records with a rental control status are vacant for rent, codes 03/07/17 are for sale and 04 is not available. The 2023 all-units file gives one code to "for sale" and "not available", so the 2023 vacant-units file's reason-not-available item separates them (9,378 for sale; 230,208 not available, matching HPD's report). Vacant for rent divided by renter-occupied plus vacant for rent reproduces HPD's published net rental vacancy rate within about 0.1 point (for example 1.36% vs. 1.41% in 2023 and 3.60% vs. 3.63% in 2017). From 2002 on the revised CSR is used, which ranks rent stabilization above HUD regulation; 1991–1999 only have the original CSR.</td></tr>
+</table>
+<h3>Breaks to keep in mind</h3>
+<ul>
+<li><b>2021 redesign.</b> The 2021 survey moved to a new questionnaire and sample, was fielded during the pandemic, and coded vacancies differently. Some 2017→2021 shifts (more one-unit homes, fewer two-unit homes, a spike in vacant units not on the market) partly reflect these changes rather than real change.</li>
+<li><b>Survey counts are not administrative counts.</b> The 2023 file shows 960,700 occupied rent-stabilized homes, the same as HPD's report. HPD's total of 996,600 also counts vacant stabilized units, including some not on the market that the public file can only place in the vacant group.</li>
+<li><b>1999 weighting.</b> The 1999 survey introduced a new weighting method, so changes in the citywide and borough totals between 1996 and 1999 should be read with care. Shares within a borough are not affected.</li>
+<li><b>Earlier surveys.</b> The NYCHVS has run since 1965. Microdata for 1978–1987 was archived at ICPSR at the University of Michigan (study 39267), which currently lists it as unavailable, so those years are not shown.</li>
+</ul>
+<p>Scripts to reproduce every number are in the project repository (<code>scripts/extract_codes.py</code>, <code>scripts/harmonize.py</code>).</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<section class="suggest" aria-labelledby="suggest-title">
+  <div>
+    <h2 id="suggest-title">Suggest an improvement</h2>
+    <p>Spotted something wrong, or have an idea that would make this chart more useful? Send it to Build Upstream Solutions at <a href="mailto:rob@buildupstreamsolutions.com?subject=NYC%20housing%20stock%20chart%20suggestion">rob@buildupstreamsolutions.com</a>.</p>
+  </div>
+  <a class="link-btn" href="mailto:rob@buildupstreamsolutions.com?subject=NYC%20housing%20stock%20chart%20suggestion">Email a suggestion &rarr;</a>
+</section>
+</div>
+</section>
+
+<div id="tip" role="status" aria-live="polite"></div>
+
+<script>
+const D={"years":[1991,1993,1996,1999,2002,2005,2008,2011,2014,2017,2021,2023],"cats":{"size":["1 unit","2 units","3\u20135 units","6\u201312 units","13\u201399 units","100+ units"],"era":["Before 1901","1901\u20131919","1920\u20131929","1930\u20131946","1947\u20131959","1960\u20131979","1980\u20131999","2000 or later"],"type":["Owner, single-family","Owner, multifamily","Vacant, for sale","Market-rate rental","Rent stabilized","Rent controlled","Other regulated","Vacant, for rent","NYCHA, occupied","NYCHA, vacant","Vacant, off the market"]},"data":{"0":{"size":[[365172,362268,356463,379027,423095,419106,425657,391105,402609,398864,482861,503751],[440000,429617,442124,431952,471333,508914,494220,493121,522417,547741,475979,503677],[304345,312537,324375,327533,365926,359512,382313,392148,382663,389536,417030,384646],[237932,236468,244669,238504,258421,262880,273237,270474,266641,274469,283659,274202],[1020734,1042097,1052364,1049257,1070517,1073410,1103243,1119756,1115354,1151618,1212543,1209790],[612579,593850,575281,612523,619295,637034,649725,685437,710409,707012,771993,829185]],"era":[[182411,178309,171099,164454,148036,143852,145306,141529,134002,138635,138418,147700],[392498,388211,385820,380843,431908,429841,420961,410870,415756,435708,456177,446463],[719520,713855,709410,705181,760634,719927,711695,721979,716572,722352,795473,767039],[546280,542786,556542,571557,632021,649888,646963,680607,686205,695392,651679,655933],[474907,478149,477147,492976,475352,482470,465034,458838,451065,448395,456886,430417],[562579,561045,563243,567334,555473,577838,577764,569814,573981,573805,586696,602010],[102567,114482,132015,156451,205163,257040,205860,194739,194715,194810,213436,237748],[0,0,0,0,0,0,154812,173665,227797,260143,345300,417941]],"type":[[316941,310113,304389,329057,370927,368637,364019,333296,336057,326020,372178,387542],[472216,453260,479160,531224,560636,596608,620625,601145,623770,624384,561572,641478],[27857,18139,21454,16269,14399,21058,25963,29557,17592,30732,30412,9378],[511037,551205,545198,572862,644991,668711,755421,812123,801203,879994,968872,1118509],[971076,975343,1014752,1020586,1016488,1015654,981735,960871,1008096,946515,960004,960719],[124411,101339,70572,52562,59324,43317,39901,38374,27039,21751,16398,24018],[210776,210991,200631,192783,178462,177530,155788,158126,143119,126562,105474,132473],[75370,70643,76933,61818,58469,61737,61478,68548,72932,79131,101365,30756],[174254,172974,165647,169339,174490,167539,183809,184946,184853,184729,172608,167712],[2473,1792,6450,3323,3585,3353,1530,588,2861,1445,1823,2458],[94351,111038,110090,88973,126816,136712,138126,164467,182571,247977,353359,230208]]},"1":{"size":[[29834,27140,26255,29179,34804,34536,36405,28845,29934,32386,43139,38000],[45360,47217,51970,47397,60243,67349,60857,55289,58472,60020,47832,47483],[37534,39223,42386,44776,40696,37324,46408,51765,48657,50442,60666,52443],[18299,16683,23950,21192,14822,15795,17160,21280,20201,16231,25170,22452],[212891,217905,220951,215258,238254,249441,253950,253733,265544,270209,268489,279673],[96575,92397,81828,91469,102187,94584,94903,99435,95332,97722,105974,122297]],"era":[[3420,2720,3362,3526,7041,6696,5691,2681,3027,2545,6574,4072],[55319,55805,56830,54538,61253,62266,61048,52845,54021,54463,65676,65291],[156763,156152,155084,155433,157664,150487,146044,151795,141140,146851,163342,167386],[60461,62823,65215,64934,64613,66358,70418,93641,99654,101627,73742,77216],[68405,66941,68242,69103,93646,93342,89552,59332,60575,55185,70021,66024],[89111,87348,87479,87045,85838,92327,90352,95025,97737,101001,100694,90309],[7014,8776,11128,14692,20951,27553,24746,22306,19010,19924,25479,28998],[0,0,0,0,0,0,21832,32722,42976,45414,45742,63052]],"type":[[27514,23923,21516,24478,28607,28162,28937,22880,22634,23628,29383,25933],[41303,42624,43407,46605,56061,61504,61930,56613,58088,58621,59876,42305],[4078,2042,1955,840,1605,1000,2434,4280,2545,2389,2923,736],[51767,56618,59371,64365,72550,65661,78429,76731,80956,83156,111269,123155],[175538,177070,184152,186928,206933,217049,215136,222587,228533,229430,238522,252834],[12379,10269,9428,4292,5496,3985,3860,2392,1146,1469,1338,3700],[63858,63694,57006,56241,50574,58035,48223,44379,39904,42564,33375,38768],[13078,14468,19385,16258,11659,9194,12193,12519,13968,10653,3045,3248],[37876,37508,36894,36131,42657,37851,43475,48074,51054,47097,43809,43172],[846,507,1062,1514,936,758,0,200,903,502,152,369],[12256,11842,13164,11619,13928,15830,15066,19692,18409,27501,27578,28128]]},"2":{"size":[[84354,85693,83778,84003,93817,88375,96102,89047,93403,92986,127901,117761],[179697,178564,177483,180114,180725,186730,178013,182261,203615,219026,172882,209916],[150621,153449,160906,149468,193175,197865,208530,211531,199771,200594,201908,190266],[108061,106938,105087,109230,105245,108102,107902,114973,110917,111497,122506,125360],[255873,252911,256036,256266,262703,257220,272905,301228,288448,293605,343303,324318],[93427,89857,92252,89627,94420,106439,99295,98455,111702,116010,121522,143674]],"era":[[62424,64858,60314,62072,63294,59289,59867,58589,58274,59094,58506,60015],[133890,130361,129841,124561,160416,161489,157584,159595,160557,168943,158140,168705],[239748,239041,242315,236019,204008,194792,195457,227311,223567,222729,247343,226157],[204673,203653,206329,206751,248697,260306,255340,250938,249607,252995,269736,258015],[111754,110020,110083,110091,101803,102476,100880,111021,108370,108846,100623,84416],[102032,100601,104212,102401,119836,123575,124001,118704,120456,120031,120469,133978],[17512,18878,22448,26813,32031,42804,34093,28197,29007,27462,28847,37365],[0,0,0,0,0,0,35525,43140,58018,73618,106358,142644]],"type":[[72629,72735,70641,69259,79903,74451,78122,74671,73353,73689,100149,89473],[133984,136421,139040,151523,164967,172609,172186,172056,185319,191214,169086,210129],[8322,4926,3852,3658,3817,5817,7763,10257,3788,7958,4670,587],[206684,214380,208551,208790,246031,243291,268898,277224,269891,293600,327593,361912],[259239,254529,267464,270294,270405,270109,269905,288568,295557,281556,311644,285643],[34292,26644,19111,14429,15949,10567,10328,10744,7292,4801,6361,8398],[54779,51586,52372,49485,44408,46940,43657,43944,40720,33112,27885,33410],[18714,19993,22770,19206,16496,17973,15160,18009,20184,22041,19936,8032],[59116,59623,56364,57513,57894,59585,61092,62089,60059,61386,56541,53509],[782,343,3523,776,1328,0,597,177,890,496,330,1302],[23492,26232,31854,23775,28887,43389,35039,39756,50803,63865,65827,58900]]},"3":{"size":[[1372,1427,1066,2215,2245,2714,3722,3415,3539,3561,5591,6323],[4692,4526,3252,3190,2483,2653,3128,4649,5290,5754,4290,6664],[15861,14948,14727,16125,19782,20897,19091,21429,22080,24322,17508,20064],[66324,62591,63994,58315,75546,75241,76912,69552,68292,75493,75596,72722],[366434,378288,381396,383828,378727,373619,386207,372506,374346,385853,396535,394594],[318329,314701,310538,318379,320076,340141,349719,369125,380318,383193,418937,426606]],"era":[[112134,105943,102592,94109,72073,72653,75340,72388,65153,70378,66989,78987],[152602,155006,152217,155748,159842,157701,155313,155734,156728,162078,168792,146777],[171435,172582,168248,165700,180864,170454,168319,164744,168870,169492,188456,184951],[65174,66233,73493,80640,74463,80582,82806,90403,92315,91218,81942,86204],[109301,109508,107878,110096,88780,90625,90202,86145,84693,84616,90600,80625],[123287,123264,121899,123304,156273,157024,160717,151500,148668,156953,150632,155399],[39079,43945,48646,52455,66564,86226,65653,76597,78896,78825,71256,87472],[0,0,0,0,0,0,40429,43165,58542,64616,99790,106558]],"type":[[845,1050,649,1471,1435,2076,2485,1748,2410,1903,2127,3007],[123225,115258,130013,151639,146793,159060,172330,167601,175964,168915,142196,188889],[4412,5013,6319,5875,4294,5569,5885,5603,4833,11612,15793,4324],[48963,60457,55151,78552,94617,128543,173475,203394,191480,229852,208971,303731],[355768,352232,368354,354596,338385,324749,292017,260148,283907,244775,227834,236134],[52275,46899,30939,24184,27537,23190,20354,19723,14845,11777,6092,7594],[68232,72490,67685,63797,56453,49491,41296,47092,39133,30209,30337,32408],[26276,20694,18817,14205,21729,20240,16427,16638,23380,28336,56133,14162],[55150,53695,51151,53199,54850,50660,59597,52754,53530,54565,51196,50905],[585,941,1517,611,841,2096,179,211,874,0,574,464],[37281,47752,44378,33923,51925,49591,54734,65764,63509,96232,177204,85355]]},"4":{"size":[[184295,180578,176557,186708,206610,205425,197507,179874,185894,184086,203945,231410],[159222,150939,162371,154052,178791,196653,195793,194254,199151,207347,199804,196466],[92836,98347,97782,108567,102558,96376,102238,102633,104804,108983,127638,114004],[41069,44634,45686,44277,58147,59449,65736,60987,63527,63408,55491,49530],[178562,183554,184142,184802,182873,184357,183396,182309,176515,184137,195535,201084],[97441,91736,84943,107666,91725,85741,94045,108389,111877,103400,117953,127309]],"era":[[3522,4033,3954,4016,735,1322,581,3597,2743,1900,3347,2533],[48267,44539,44556,43625,41096,40302,39457,33988,34965,40194,48611,52904],[144497,139089,136940,141449,202181,190414,188512,166299,171432,172273,179877,175345],[185268,179881,182071,189546,224134,221038,219784,229327,228643,233171,214875,223012],[164770,171793,170793,182473,173991,179157,167390,181793,176463,177534,180974,184706],[188578,190184,189946,194309,141665,152236,150583,148681,152429,143664,158308,159870],[18523,20269,23221,30654,36902,43532,36241,24099,23792,25908,40281,38784],[0,0,0,0,0,0,36167,40662,51301,56717,74093,82649]],"type":[[157838,151535,150300,165038,184518,181531,173119,155075,159322,155059,157009,181063],[147669,134124,143534,158486,166585,175057,183461,173408,176984,178058,169697,181280],[9034,5797,7186,5004,3493,7603,7328,8381,5260,6717,5772,3493],[168549,186418,186043,185273,192040,192831,195067,216470,220100,230747,271497,279450],[172499,182055,185240,198246,190428,195350,196304,182213,189343,180453,172355,176632],[24672,16490,10497,9251,10342,5575,5359,5515,3756,3705,2608,4326],[22322,21603,22026,22295,23803,19392,20785,19943,19409,16816,12855,24841],[15106,13295,13846,8866,7452,12021,14262,17589,12031,16156,21147,4126],[17327,16827,16337,17149,16018,17030,16943,17236,15857,16804,16761,16113],[260,0,175,422,206,218,469,0,195,0,767,158],[18149,21644,16297,16042,25819,21393,25618,32616,39511,46846,69898,48321]]},"5":{"size":[[65317,67430,68809,76922,85619,88055,91922,89923,89838,85844,102286,110257],[51029,48372,47048,47198,49090,55528,56428,56668,55888,55592,51171,43149],[7493,6570,8574,8598,9716,7051,6046,4790,7352,5195,9310,7870],[4179,5621,5952,5491,4661,4292,5527,3681,3705,7839,4896,4138],[6973,9440,9837,9104,7958,8774,6785,9981,10500,17816,8681,10120],[6808,5157,5720,5381,10888,10130,11763,10034,11180,6688,7606,9298]],"era":[[912,756,876,731,4893,3892,3827,4274,4805,4718,3001,2092],[2418,2499,2375,2371,9301,8082,7560,8707,9485,10030,14959,12786],[7074,6991,6826,6580,15918,13781,13363,11832,11563,11004,16456,13200],[30704,30196,29432,29686,20112,21604,18615,16298,15984,16380,11384,11485],[20678,19887,20151,21213,17132,16871,17009,20547,20964,22215,14668,14647],[59574,59647,59707,60276,51860,52676,52111,55904,54692,52157,56594,62454],[20439,22614,26573,31837,48716,56924,45127,43540,44010,42691,47572,45130],[0,0,0,0,0,0,20859,13975,16960,19779,19316,23038]],"type":[[58115,60871,61281,68810,76461,82417,81356,78923,78338,71740,83510,88065],[26035,24832,23166,22971,26229,28378,30718,31467,27415,27577,20716,18874],[2011,361,2143,891,1190,1068,2554,1036,1167,2057,1255,238],[35074,33333,36082,35883,39754,38386,39552,38305,38776,42638,49541,50262],[8031,9455,9538,10526,10338,8397,8372,7354,10756,10300,9648,9476],[794,1037,597,406,0,0,0,0,0,0,0,0],[1586,1619,1544,965,3224,3673,1828,2769,3952,3861,1022,3047],[2196,2193,2117,3283,1134,2309,3436,3792,3368,1944,1105,1188],[4784,5321,4900,5346,3071,2413,2702,4792,4353,4877,4301,4013],[0,0,173,0,273,281,285,0,0,447,0,165],[3173,3568,4399,3613,6258,6508,7668,6639,10338,13533,12852,9504]]}}};
+const BORO=['New York City','Bronx','Brooklyn','Manhattan','Queens','Staten Island'];
+const NOTES={
+ size:'Building size groups are 1, 2, 3–5, 6–12, 13–99 and 100+ units. Each break is one the survey itself codes, so every home falls in exactly one group; the survey\'s finer codes are combined (see How the numbers were made).',
+ era:'In 2002 and 2005, homes built after 2000 are counted in 1980–1999 because those surveys only coded "1990 or later". That is why the 2000-or-later band starts in 2008.',
+ type:'Four groups: ownership (owner-occupied homes, split into single-family, meaning a one-unit building, and multifamily, meaning a building with two or more units such as a two-family house, co-op or condo, plus vacant homes for sale), rental (occupied private and regulated rentals plus vacant apartments for rent), public housing (NYCHA apartments, occupied and vacant) and homes held off the market (vacant for repairs, the owner\'s use, seasonal use, legal issues and the like). Labels on the right give each piece\'s 2023 share of its own group (of ownership, of NYCHA, of rental); the legend gives each group\'s share of all homes. Vacant for rent is 1.4% of rentals, close to the official 1.41% vacancy rate.',
+};
+// ordinal blue ramps (light / dark); types use the validated categorical slots
+const RAMP_L=['#ddd2bd','#c9c1b1','#aeb3b4','#94a5b8','#7790aa','#5e7893','#4a6079','#3a4d63','#2c3b4d'];
+const RAMP_D=['#eee9df','#d9d2c4','#c9c1b1','#a9b8c8','#8ea2b7','#7790aa','#5e7893','#4f6680','#3e5268'];
+// stack positions (bottom to top): ownership (owner-occupied single-family, multifamily, for sale) in blues; public housing in warm umber; rentals (market, stabilized, controlled, other regulated,
+// vacant for rent) in flame and rust, with vacant for rent in the strong rust for emphasis; public housing in warm umber; off the market in pale stone
+const CAT_L=['#2c3b4d','#4f6680','#94a5b8','#5b4f45','#a3968a','#ffb162','#f2d2ab','#e3a089','#c8a27c','#a35139','#d4ccbc'];
+const CAT_D=['#6f86a0','#9fb0c2','#d0dae4','#8f8174','#c4b8ac','#ffb162','#f6dcbd','#e8b49f','#d1ad84','#c46a4f','#5a544b'];
+// type stack order bottom→top, mapped to categorical slots
+const TYPE_ORDER=[0,1,2,8,9,3,4,5,6,7,10];
+// housing-type families, by category index
+const GROUPS=[{name:'Ownership',of:'ownership',idx:[0,1,2]},{name:'Public housing',of:'NYCHA',idx:[8,9]},{name:'Rental',of:'rental',idx:[3,4,5,6,7]},{name:'Off the market',of:'homes',idx:[10]}];
+const gsum=(S,g,j)=>S.filter(x=>g.idx.includes(x.i)).reduce((a,x)=>a+x.vals[j],0);
+const pctTxt=x=>(x<10?x.toFixed(1):Math.round(x))+'%';
+const groupOf=i=>GROUPS.find(g=>g.idx.includes(i));
+const st={dim:'type',mode:'n',boro:'0'};
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const fmtK=n=>n>=1e6?(n/1e6).toFixed(2)+'M':Math.round(n/1e3)+'k';
+const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+function series(){
+  const cats=D.cats[st.dim], rows=D.data[st.boro][st.dim];
+  const order=st.dim==='type'?TYPE_ORDER:cats.map((_,i)=>i); // bottom to top
+  const dk=dark(), n=cats.length, ramp=dk?RAMP_D:RAMP_L;
+  const col=i=>{
+    if(st.dim==='type')return (dk?CAT_D:CAT_L)[i];
+    const step=Math.round(i*(ramp.length-1)/(n-1));
+    return st.dim==='era'?ramp[ramp.length-1-step]:ramp[step]; // era: oldest darkest; size: biggest darkest
+  };
+  return order.map((i,pos)=>({i,name:cats[i],vals:rows[i],color:st.dim==='type'?(dk?CAT_D:CAT_L)[pos]:col(i)}));
+}
+function totals(){const t=D.years.map(()=>0);for(const r of D.data[st.boro][st.dim])r.forEach((v,j)=>t[j]+=v);return t}
+const svg=document.getElementById('svg'),tip=document.getElementById('tip');
+const NS='http://www.w3.org/2000/svg';
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+let geo=null;
+function draw(){
+  const S=series(), T=totals(), Y=D.years;
+  const W=svg.clientWidth,H=svg.clientHeight;
+  const narrow=W<640;
+  const m={l:narrow?44:58,r:narrow?12:255,t:narrow?34:52,b:34};
+  const x0=1990,x1=2027.5;
+  const X=y=>m.l+(y-x0)/(x1-x0)*(W-m.l-m.r);
+  const maxV=st.mode==='pct'?1:Math.max(...T)*1.06;
+  const Yp=v=>H-m.b-v/maxV*(H-m.t-m.b);
+  svg.innerHTML='';
+  el('desc',{id:'figdesc'}).textContent=`Stacked area chart of ${BORO[+st.boro]} housing units by ${st.dim==='size'?'building size':st.dim==='era'?'year built':'housing type'}, survey years 1991 to 2023.`;
+  // redesign band between 2017 and 2021
+  el('rect',{x:X(2017),y:m.t,width:X(2021)-X(2017),height:H-m.t-m.b,fill:'var(--band)'});
+  // grid
+  const ticks=[];if(st.mode==='pct'){for(let v=0;v<=1.0001;v+=.25)ticks.push(v)}else{const step=[50e3,100e3,250e3,500e3,1e6].find(s=>maxV/s<=6);for(let v=0;v<=maxV;v+=step)ticks.push(v)}
+  for(const v of ticks){el('line',{x1:m.l,x2:X(2023),y1:Yp(v),y2:Yp(v),stroke:'var(--grid)'});const t=el('text',{x:m.l-8,y:Yp(v)+4,'text-anchor':'end','font-size':12,fill:'var(--ink2)'});t.textContent=st.mode==='pct'?Math.round(v*100)+'%':(v===0?'0':fmtK(v))}
+  // stacks
+  const cum=Y.map(()=>0);const layers=[];
+  for(const s of S){
+    const lo=cum.slice();const hi=cum.map((c,j)=>c+(st.mode==='pct'?s.vals[j]/T[j]:s.vals[j]));
+    hi.forEach((v,j)=>cum[j]=v);layers.push({s,lo,hi});
+    let d='M'+Y.map((y,j)=>X(y)+','+Yp(hi[j])).join('L')+'L'+Y.map((y,j)=>X(y)+','+Yp(lo[j])).reverse().join('L')+'Z';
+    el('path',{d,fill:s.color,stroke:'var(--gap)','stroke-width':2,'stroke-linejoin':'round',class:'area'});
+  }
+  // family boundaries (housing type): a firm ink line between ownership, rental and off the market
+  if(st.dim==='type')for(const g of GROUPS.slice(0,-1)){const top=layers.find(l=>l.s.i===g.idx[g.idx.length-1]);if(top)el('path',{d:'M'+Y.map((y,j)=>X(y)+','+Yp(top.hi[j])).join('L'),stroke:'var(--ink)','stroke-width':1.5,fill:'none'})}
+  // x axis
+  // year labels: always the first and last survey year; middle years are skipped where they would touch a neighbour
+  {const minSp=narrow?26:36,yl=Y[Y.length-1],xr=X(yl);let lastX=-1e9;for(const y of Y){const xx=X(y);if(y!==Y[0]&&y!==yl&&(xx-lastX<minSp||xr-xx<minSp))continue;lastX=xx;const t=el('text',{x:xx,y:H-m.b+18,'text-anchor':'middle','font-size':12,fill:'var(--ink2)'});t.textContent=narrow?("'"+String(y).slice(2)):y}}
+  el('line',{x1:m.l,x2:X(2023),y1:Yp(0),y2:Yp(0),stroke:'var(--ink2)'});
+  // labels for breaks
+  const rb=el('text',{x:(X(2017)+X(2021))/2,y:m.t-8,'text-anchor':'middle','font-size':12,fill:'var(--ink2)'});rb.textContent=narrow?'':'2021 survey redesign';
+  // 2026 marker
+  const x26=X(2026);
+  el('line',{x1:x26,x2:x26,y1:m.t,y2:H-m.b,stroke:'var(--mark)','stroke-width':2,'stroke-dasharray':'4 4'});
+  el('circle',{cx:x26,cy:H-m.b,r:5,fill:'var(--bg)',stroke:'var(--mark)','stroke-width':2});
+  const l26=el('text',{x:x26,y:narrow?m.t-8:m.t-28,'text-anchor':narrow?'end':'middle','font-size':12,'font-weight':600,fill:'var(--ink)'});l26.textContent=narrow?'2026 survey: now':'2026: in the field now';
+  const y26=el('text',{x:x26,y:H-m.b+18,'text-anchor':'middle','font-size':12,'font-weight':600,fill:'var(--ink)'});y26.textContent=narrow?"'26":'2026';
+  // survey dots on top line
+  Y.forEach((y,j)=>el('circle',{cx:X(y),cy:Yp(cum[j]),r:3.5,fill:'var(--ink)',stroke:'var(--bg)','stroke-width':2}));
+  // direct labels at right (2023 values), de-overlapped
+  if(!narrow){
+    const last=Y.length-1;let L=layers.map(l=>({l,y:(Yp(l.hi[last])+Yp(l.lo[last]))/2,h:Yp(l.lo[last])-Yp(l.hi[last])})).reverse();
+    const minGap=15;for(let k=1;k<L.length;k++)if(L[k].y-L[k-1].y<minGap)L[k].y=L[k-1].y+minGap;
+    const over=L.length?L[L.length-1].y-(H-m.b):0;if(over>0)L.forEach(o=>o.y-=over);
+    for(let k=L.length-2;k>=0;k--)if(L[k+1].y-L[k].y<minGap)L[k].y=L[k+1].y-minGap;
+    const lx=X(2027.5)+10;
+    for(const o of L){const v=o.l.s.vals[last];const yy=(Yp(o.l.hi[last])+Yp(o.l.lo[last]))/2;
+      el('path',{d:`M${X(2023)+3},${yy}L${lx-14},${yy}L${lx-4},${o.y}`,stroke:o.l.s.color,'stroke-width':1.5,fill:'none'});
+      const t=el('text',{x:lx,y:o.y+4,'font-size':12,fill:'var(--ink)'});t.textContent=o.l.s.name+' ';
+      const ts=el('tspan',{fill:'var(--ink2)'},t);const sh=v/T[last]*100,pc=pctTxt(sh);if(st.dim==='type'){const g=groupOf(o.l.s.i);ts.textContent=g.idx.length>1?fmtK(v)+' · '+pctTxt(v/gsum(S,g,last)*100)+' of '+g.of:fmtK(v)+' · '+pc+' of homes'}else ts.textContent=st.mode==='pct'?pc:fmtK(v)+' · '+pc;}
+  }
+  // hover layer
+  const cross=el('line',{x1:0,x2:0,y1:m.t,y2:H-m.b,stroke:'var(--ink)','stroke-width':1,opacity:0});
+  const hit=el('rect',{x:m.l,y:m.t,width:X(2023)-m.l+20,height:H-m.t-m.b,fill:'transparent',tabindex:0,'aria-label':'Chart: use left and right arrow keys to step through survey years'});
+  geo={X,Y,S,T,cross,H,m,layers};
+  const show=(j,cx,cy)=>{cross.setAttribute('x1',X(Y[j]));cross.setAttribute('x2',X(Y[j]));cross.setAttribute('opacity',.6);
+    let h=`<b class="h">${BORO[+st.boro]}, ${Y[j]}</b><table>`;
+    let gp=null;for(const s of S.slice().reverse()){if(st.dim==='type'){const g=groupOf(s.i);if(g!==gp){gp=g;const gv=gsum(S,g,j);h+=`<tr class="g"><td>${g.name}</td><td class="n">${fmt(gv)}</td><td class="p">${(gv/T[j]*100).toFixed(1)}%</td></tr>`}}
+      const base=st.dim==='type'?gsum(S,groupOf(s.i),j):T[j];h+=`<tr><td><i style="background:${s.color}"></i>${s.name}</td><td class="n">${fmt(s.vals[j])}</td><td class="p">${(s.vals[j]/base*100).toFixed(1)}%</td></tr>`}
+    h+=`<tr class="t"><td>All homes</td><td class="n">${fmt(T[j])}</td><td></td></tr></table>`;
+    if(Y[j]===2021)h+=`<div class="note warn">First year of the redesigned survey, fielded during the pandemic.</div>`;
+    tip.innerHTML=h;tip.style.display='block';
+    const r=tip.getBoundingClientRect();let tx=cx+16,ty=cy-r.height/2;if(tx+r.width>innerWidth-8)tx=cx-r.width-16;ty=Math.max(8,Math.min(ty,innerHeight-r.height-8));tip.style.left=tx+'px';tip.style.top=ty+'px'};
+  const near=px=>{let b=0,d=1e9;Y.forEach((y,j)=>{const dd=Math.abs(X(y)-px);if(dd<d){d=dd;b=j}});return b};
+  let cur=Y.length-1;
+  hit.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect();cur=near(e.clientX-r.left);show(cur,e.clientX,e.clientY)});
+  hit.addEventListener('pointerleave',()=>{tip.style.display='none';cross.setAttribute('opacity',0)});
+  hit.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){cur=Math.max(0,Math.min(Y.length-1,cur+(e.key==='ArrowRight'?1:-1)));const r=svg.getBoundingClientRect();show(cur,r.left+X(Y[cur]),r.top+H/2);e.preventDefault()}});
+  hit.addEventListener('blur',()=>{tip.style.display='none';cross.setAttribute('opacity',0)});
+}
+function legend(){const S=series();const item=s=>`<span><i style="background:${s.color}"></i>${s.name}</span>`;
+  document.getElementById('legend').innerHTML=st.dim==='type'?GROUPS.map(g=>{const L=D.years.length-1,T=totals(),gv=gsum(S,g,L);return `<div class="lg"><b>${g.name}<small>${fmtK(gv)} · ${pctTxt(gv/T[L]*100)} of homes, 2023</small></b>${S.filter(s=>g.idx.includes(s.i)).map(item).join('')}</div>`}).join(''):S.slice().reverse().map(item).join('')}
+function tiles(){
+  const T=totals(),Y=D.years,S=series(),a=0,b=Y.length-1;
+  const ch=T[b]-T[a];
+  // biggest gainer
+  const g=S.map(s=>({n:s.name,d:s.vals[b]-s.vals[a]})).sort((p,q)=>q.d-p.d)[0];
+  document.getElementById('tiles').innerHTML=
+   `<div class="tile"><b>${fmt(T[b])}</b><span>homes in ${BORO[+st.boro]}, 2023</span></div>`+
+   `<div class="tile"><b>${ch>=0?'+':'−'}${fmt(Math.abs(ch))}</b><span>change since 1991 (${(ch/T[a]*100).toFixed(0)}%)</span></div>`+
+   `<div class="tile"><b>+${fmt(Math.max(0,g.d))}</b><span>largest gain: ${g.n}</span></div>`;
+}
+function table(){
+  const S=series(),T=totals(),Y=D.years;
+  let h='<table><thead><tr><th>'+(st.dim==='size'?'Building size':st.dim==='era'?'Year built':'Housing type')+'</th>'+Y.map(y=>`<th>${y}</th>`).join('')+'</tr></thead><tbody>';
+  const cell=(v,j)=>`<td>${st.mode==='pct'?(v/T[j]*100).toFixed(1)+'%':fmt(v)}</td>`;
+  if(st.dim==='type')for(const g of GROUPS){const ss=S.filter(s=>g.idx.includes(s.i));h+=`<tr class="g"><td>${g.name}${st.mode==='pct'?' (share of all homes)':''}</td>`+Y.map((_,j)=>cell(gsum(S,g,j),j)).join('')+'</tr>';for(const s of ss)h+=`<tr><td class="in">${s.name}${st.mode==='pct'?' (share of group)':''}</td>`+s.vals.map((v,j)=>st.mode==='pct'?`<td>${(v/gsum(S,g,j)*100).toFixed(1)}%</td>`:cell(v,j)).join('')+'</tr>'}
+  else for(const s of S.slice().reverse())h+=`<tr><td>${s.name}</td>`+s.vals.map(cell).join('')+'</tr>';
+  h+='<tr><td><b>All homes</b></td>'+T.map(v=>`<td><b>${fmt(v)}</b></td>`).join('')+'</tr></tbody></table>';
+  document.getElementById('table').innerHTML=h;
+}
+function render(){document.getElementById('dimnote').textContent=NOTES[st.dim];legend();tiles();table();draw()}
+for(const id of ['dim','mode'])document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[id]=b.dataset.v;for(const x of document.querySelectorAll('#'+id+' button'))x.setAttribute('aria-pressed',x===b);render()});
+document.getElementById('boro').addEventListener('change',e=>{st.boro=e.target.value;render()});
+new ResizeObserver(()=>draw()).observe(document.getElementById('fig'));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+render();
+</script>
+</body>
+</html>
